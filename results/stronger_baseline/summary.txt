@@ -1,0 +1,17 @@
+Sample: 2020-08-04 to 2023-12-14, 4240 rows (train 3555, test 685)
+Chosen on validation: B1 per-stock volume | balanced
+  features: mean validation ROC-AUC 0.516 (sd 0.068), above 0.5 in 3/6 folds, lead over next feature set 0.004
+  weights: balanced (validation accuracy 0.503)
+
+Test period (2023-06-01 to 2023-12-14):
+  Always up                 accuracy 0.540
+  Current baseline (B0)     accuracy 0.533  ROC-AUC 0.495  share up 0.95
+  Chosen baseline           accuracy 0.493  ROC-AUC 0.500  share up 0.45
+
+News on top of the chosen baseline (ROC-AUC):
+  Chosen baseline                      0.500  (accuracy 0.493)
+  Chosen baseline + news count         0.492  (accuracy 0.469)
+  Chosen baseline + news (VADER)       0.475  (accuracy 0.479)
+  Chosen baseline + news (FinBERT)     0.490  (accuracy 0.473)
+FinBERT minus chosen baseline, Accuracy: -0.021 [-0.069, +0.029] significant: no
+FinBERT minus chosen baseline, ROC-AUC: -0.010 [-0.064, +0.041] significant: no

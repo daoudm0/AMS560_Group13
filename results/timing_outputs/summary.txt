@@ -1,0 +1,25 @@
+Headline timing:
+  Midnight UTC stamp (time unknown): 99.6%
+  Weekend (New York time): 0.2%
+  Weekday, before 9:30 am open: 0.1%
+  Weekday, during trading 9:30 am - 4 pm: 0.0%
+  Weekday, after 4 pm close: 0.1%
+
+Reassignment under the close-to-close rule:
+  Same day under both rules: 32,750
+  Moved to a later trading day (after-close news): 0
+  Rescued (dropped by UTC rule, kept by close rule): 3,300
+  Kept by UTC rule, dropped by close rule: 0
+  Outside the sample under both rules: 1,294
+
+ROC-AUC (UTC rule -> close-to-close rule):
+  Financial only               0.506 -> 0.506
+  Financial + news count       0.498 -> 0.504
+  Financial + news (VADER)     0.472 -> 0.482
+  Financial + news (FinBERT)   0.488 -> 0.492
+
+FinBERT minus financial only (95% bootstrap CI):
+  UTC day (current)      Accuracy -0.014 [-0.076, +0.045] significant: no
+  UTC day (current)      ROC-AUC  -0.018 [-0.074, +0.035] significant: no
+  Close-to-close (4 pm)  Accuracy -0.027 [-0.086, +0.035] significant: no
+  Close-to-close (4 pm)  ROC-AUC  -0.015 [-0.069, +0.039] significant: no

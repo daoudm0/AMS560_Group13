@@ -1,0 +1,14 @@
+Hardware: Tesla T4 | 2 CPU threads | 13.6 GB RAM
+Headlines loaded: 37,344 in 2.7s; universe: 32,750
+FinBERT model load: 20.4s
+
+Sentiment cost at 100%:
+  VADER       1.31s     25,050 headlines/s  peak RAM 1,592 MB
+  FinBERT    95.46s        343 headlines/s  peak RAM 1,592 MB  peak GPU 568 MB
+Linear fit R²: VADER 0.9991, FinBERT 0.9995
+FinBERT costs 78x more per headline than VADER
+
+Financial only: Accuracy 0.530, ROC-AUC 0.506
+News count only  ROC-AUC by level -> 25%: 0.497±0.005, 50%: 0.494±0.006, 75%: 0.498±0.001, 100%: 0.498±0.000
+VADER            ROC-AUC by level -> 25%: 0.502±0.012, 50%: 0.480±0.016, 75%: 0.476±0.020, 100%: 0.472±0.000
+FinBERT          ROC-AUC by level -> 25%: 0.494±0.011, 50%: 0.489±0.006, 75%: 0.491±0.007, 100%: 0.488±0.000

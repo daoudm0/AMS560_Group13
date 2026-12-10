@@ -1,0 +1,11 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "cpu_cores_logical": 2,
+  "ram_gb": 13.6,
+  "torch": "2.14.1+cu130",
+  "gpu": "Tesla T4",
+  "finbert_batch_size": 64,
+  "finbert_max_len": 64
+}

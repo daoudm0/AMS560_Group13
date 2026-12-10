@@ -1,0 +1,13 @@
+# Run environment for our results: Google Colab, Python 3.13.16, PyTorch 2.14.1+cu130, Tesla T4 GPU
+# (recorded in results/d3_outputs/environment.json). Colab already includes most of these;
+# the notebooks install duckdb, vaderSentiment and psutil themselves.
+duckdb
+vaderSentiment
+psutil
+pandas
+numpy
+scikit-learn
+matplotlib
+torch
+transformers
+huggingface_hub

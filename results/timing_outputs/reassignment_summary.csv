@@ -1,0 +1,6 @@
+,headlines
+Same day under both rules,32750
+Moved to a later trading day (after-close news),0
+"Rescued (dropped by UTC rule, kept by close rule)",3300
+"Kept by UTC rule, dropped by close rule",0
+Outside the sample under both rules,1294
