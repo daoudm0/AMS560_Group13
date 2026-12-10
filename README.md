@@ -4,7 +4,7 @@
 
 This project measures whether adding more financial news to a stock-direction model buys enough predictive value to justify its computing cost. We predict next-day up/down moves for AAPL, NVDA, TSLA, AMD and AMZN (July 2020 – December 2023) from the FNSPID dataset. The same logistic-regression pipeline is fed 25%, 50%, 75% and 100% of 32,750 news headlines, scored by VADER (CPU) and FinBERT (GPU), while runtime, throughput and memory are measured.
 
-**Main result.** Cost grows linearly with the number of headlines (R² = 0.9995 for FinBERT), and FinBERT costs about 78× more per headline than VADER. No news model beat the price-only model at any data level. Price-only test ROC-AUC is 0.506, and FinBERT is 0.488, a difference of −0.018 with a 95% bootstrap interval of [−0.074, +0.035]. This is a **negative result** for our setup: logistic regression on daily average sentiment. Other model families may still extract value from news.
+**Main result.** Cost grows approximately linearly with the number of headlines (R² = 0.9995 for FinBERT), and FinBERT costs about 78× more per headline than VADER. No news model beat the price-only model at any data level. Price-only test ROC-AUC is 0.506, and FinBERT is 0.488, a difference of −0.018 with a 95% bootstrap interval of [−0.074, +0.035]. This is a **negative result** for our setup: logistic regression on daily average sentiment. Other model families may still extract value from news.
 
 ---
 
@@ -78,7 +78,7 @@ D2/D3   StandardScaler + LogisticRegression ── train 2020-07-13 → 2023-05-
                                                test  2023-06-01 → 2023-12-14 (685 rows, 137 days)
                                        │
                                        ▼
-        metrics (ROC-AUC, accuracy, F1) + date-block bootstrap (2,000 resamples)
+        metrics (ROC-AUC, accuracy, F1) + date-cluster bootstrap (2,000 resamples)
                                        │
                                        ▼
 D4      tradeoff: linear cost fit, projection to 15.7M FNSPID records, marginal gain vs. cost
@@ -105,13 +105,13 @@ How each step works in the code:
 | | Our run |
 | --- | --- |
 | Platform | Google Colab |
-| GPU | Tesla T4 (needed for FinBERT) |
+| GPU | Tesla T4 (used for FinBERT; recommended for speed) |
 | CPU / RAM | 2 CPU threads, 13.6 GB RAM |
 | Python | 3.13.16 |
 | PyTorch | 2.14.1+cu130 |
 | Other packages | `duckdb`, `vaderSentiment`, `psutil`, `pandas`, `numpy`, `scikit-learn`, `matplotlib`, `transformers` (Colab defaults on the run date) |
 
-The environment is recorded in `results/d3_outputs/environment.json`. Each notebook installs what Colab lacks with `!pip -q install duckdb vaderSentiment psutil`. To run locally instead:
+The hardware and the Python/PyTorch versions are recorded in `results/d3_outputs/environment.json`; other packages were Colab defaults on the run date. Each notebook installs what Colab lacks with `!pip -q install duckdb vaderSentiment psutil`. To run locally instead:
 
 ```bash
 pip install -r requirements.txt
@@ -138,7 +138,7 @@ No API keys are needed. FNSPID is public on Hugging Face and is read over the ne
 | 1 | `deliverable1_data/AMS_560_Project.ipynb` | CPU, a few minutes | none | the dataset | `group13_modeling_dataset.csv` with **4,560** rows |
 | 2 | `deliverable2_models/Financial_Only_Baseline.ipynb` | CPU, < 1 min | the CSV from step 1 | Report Table 1 (price-only and always-up rows) | price-only accuracy **0.530**, ROC-AUC **0.506**; always up **0.540** |
 | 3 | `deliverable2_models/AMS_560_Financial_News_D2.ipynb` | T4, ~3 min | the CSV from step 1 | Report Table 1 (news rows) | FinBERT accuracy **0.515**, ROC-AUC **0.488** |
-| 4 | `deliverable3_4_scaling/AMS560_D3_D4_Scaling_Experiment.ipynb` | T4, ~15–20 min | none (rebuilds the CSV if missing) | Report Tables 3–4, Figure 2, projection | the "100% level reproduces Deliverable 2" check is all `True`; FinBERT 100% runtime ≈ 95 s; R² ≈ 0.9995 |
+| 4 | `deliverable3_4_scaling/AMS560_D3_D4_Scaling_Experiment.ipynb` | T4 (FinBERT scoring took ≈ 4 min in total in the recorded run) | none (rebuilds the CSV if missing) | Report Tables 2–3, Figure 2, projection | the "100% level reproduces Deliverable 2" check is all `True`; FinBERT 100% runtime ≈ 95 s; R² ≈ 0.9995 |
 | 5 | `deliverable2_models/AMS560_News_Timing_Robustness.ipynb` | T4, 5–10 min | none | Report §8.2 timing check, bootstrap interval | 99.6% midnight-UTC stamps; FinBERT − price-only ROC-AUC −0.018 [−0.074, +0.035] |
 | 6 | `deliverable2_models/AMS560_Stronger_Baseline.ipynb` | CPU, ~3 min | `results/d3_outputs/headline_scores_full.csv` | Report §8.2 stronger baselines | "Loaded 32,750 per-headline scores"; chosen baseline ROC-AUC **0.500**; + FinBERT **0.490** |
 
@@ -150,9 +150,9 @@ No API keys are needed. FNSPID is public on Hugging Face and is read over the ne
 | Bootstrap interval | `results/timing_outputs/timing_bootstrap.csv` |
 | §8.2 stronger baselines | `results/stronger_baseline/validation_ranking.csv`, `news_on_stronger_baseline.csv`, `bootstrap.csv`, `summary.txt` |
 | §8.2 timing check | `results/timing_outputs/summary.txt`, `reassignment_summary.csv` |
-| Table 3 (cost by level) | `results/d3_outputs/systems_results.csv`, `fig1_runtime_throughput.png` |
+| Table 2 (cost by level) | `results/d3_outputs/systems_results.csv`, `fig1_runtime_throughput.png` |
 | Figure 2 (ROC-AUC by level) | `results/d3_outputs/prediction_results_summary.csv`, `prediction_results_by_seed.csv`, `fig2_performance_vs_volume.png` |
-| Table 4 (marginal analysis) | `results/d3_outputs/marginal_analysis.csv`, `fig3_tradeoff.png` |
+| Table 3 (marginal analysis) | `results/d3_outputs/marginal_analysis.csv`, `fig3_tradeoff.png` |
 | 13.7 GPU-hours / 11 minutes projection | `results/d3_outputs/cost_projection.csv` |
 | 86% of news days at 25% | `results/d3_outputs/subset_coverage.csv` |
 | All headline numbers in one place | `results/d3_outputs/summary.txt` |
@@ -163,9 +163,9 @@ No API keys are needed. FNSPID is public on Hugging Face and is read over the ne
 - Test period is 2023-06-01 to 2023-12-14.
 - Scaling levels are 25/50/75/100%.
 - Prediction seeds are 42, 1, 2, 3 and 4; the timing seed is 42.
-- The bootstrap uses 2,000 date-block resamples with seed 42.
+- The bootstrap uses 2,000 date-cluster resamples (all five stocks of a test date resampled together) with seed 42.
 
-Runtimes on a different GPU or Colab session will differ slightly. Prediction metrics should match exactly.
+Runtimes on a different GPU or Colab session will differ slightly. Prediction metrics should match the reported values to within the 0.006 consistency tolerance (FinBERT on a GPU is not fully deterministic).
 
 ---
 
@@ -175,7 +175,7 @@ Runtimes on a different GPU or Colab session will differ slightly. Prediction me
 
 - The D1 rebuild asserts **4,560** rows.
 - `nested_subsets` asserts that each level contains the smaller one and that rebuilding with the same seed gives the same subsets.
-- The scaling notebook checks that its 100% level reproduces the Deliverable 2 numbers exactly.
+- The scaling notebook checks that its 100% level reproduces the Deliverable 2 numbers within 0.006 in accuracy and ROC-AUC.
 - `assign_close_to_close` asserts that no headline is moved to an earlier day.
 - Saved outputs in `results/` let anyone check every report number without rerunning anything.
 
