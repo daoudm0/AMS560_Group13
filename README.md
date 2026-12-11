@@ -13,11 +13,11 @@ This project measures whether adding more financial news to a stock-direction mo
 | Item | Value |
 | --- | --- |
 | Repository | https://github.com/daoudm0/AMS560_Group13 |
-| Frozen version for grading | tag **`v1.0-final`** *(create with the commands below)* |
+| Frozen version for grading | tag **`v1.0-final`**, published as the GitHub release "Final submission" |
 | Final report | `AMS560_Group13_Final_Report.pdf` (submitted on Brightspace) |
 | Slides | `presentation/AMS_560_Group_13_Final_Presentation.pptx` |
 
-Freeze the graded version after the last commit:
+The tag was created through GitHub's **Releases** page. The equivalent command-line steps are:
 
 ```bash
 git tag -a v1.0-final -m "AMS 560 Group 13 final submission"
